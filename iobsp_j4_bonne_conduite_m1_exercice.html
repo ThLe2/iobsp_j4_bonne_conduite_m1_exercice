@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice d'entraînement — module 1</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;
+ -webkit-user-select:none;-moz-user-select:none;user-select:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+.consigne{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:26px 0 8px;font-size:15px}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.etiq{display:inline-block;background:var(--prune-clair);color:var(--prune-fonce);font-size:11.5px;
+ letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:11px;font-weight:700;margin-bottom:10px}
+.enonce{font-weight:700;color:var(--vert);font-size:16.5px;margin:0 0 12px}
+.scenario{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{margin:7px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--filet);
+ border-radius:8px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.opts label:hover{border-color:var(--accent);background:#FDF9FC}
+.opts input{margin-top:4px;accent-color:var(--prune);flex:0 0 auto}
+.opts label.bonne{border-color:var(--ok);background:#F1F8F3}
+.opts label.mauvaise{border-color:var(--ko);background:#FBF2F2}
+.fb{margin-top:14px;padding:13px 16px;border-radius:8px;font-size:14.7px;display:none}
+.fb.on{display:block}
+.fb.j{background:#F1F8F3;border-left:4px solid var(--ok)}
+.fb.n{background:#FBF2F2;border-left:4px solid var(--ko)}
+.fb .verdict{font-weight:800;display:block;margin-bottom:5px}
+.fb.j .verdict{color:var(--ok)}.fb.n .verdict{color:var(--ko)}
+.ref{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--gris-moyen);font-style:italic}
+button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button.principal{background:var(--prune);color:#fff}
+button.principal:hover{background:var(--prune-fonce)}
+button.principal:disabled{background:#D9CBD5;color:#fff;cursor:not-allowed}
+button.secondaire{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--prune)}
+.barre-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.bilan{display:none;margin:28px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--filet);background:#fff}
+.bilan.on{display:block}
+.bilan .tete{padding:20px 24px;color:#fff;text-align:center}
+.bilan .tete .pct{font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1}
+.bilan .tete .lib{font-size:14px;letter-spacing:.11em;text-transform:uppercase;margin-top:6px;opacity:.92}
+.bilan .corps{padding:18px 24px;font-size:15px}
+.progression{height:7px;background:var(--filet);border-radius:4px;overflow:hidden;margin:22px 0 4px}
+.progression i{display:block;height:100%;background:var(--prune);width:0;transition:width .3s}
+.compteur{font-size:12.5px;color:var(--gris-moyen);text-align:right}
+input[type=number]{font-family:inherit;font-size:15.5px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--vert);font-weight:700;width:130px;
+ -webkit-user-select:text;-moz-user-select:text;user-select:text}
+input:focus{outline:0;border-color:var(--accent)}
+input.bon{border-color:var(--ok);background:#F1F8F3}
+input.faux{border-color:var(--ko);background:#FBF2F2}
+.ligne-reponse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ligne-reponse .unite{font-size:14.5px;color:var(--gris-moyen)}
+.reserve{display:flex;flex-wrap:wrap;gap:9px;padding:16px;background:#fff;border:1.5px dashed var(--accent);
+ border-radius:10px;min-height:64px;align-content:flex-start}
+.jeton{background:var(--prune-clair);border:1.5px solid var(--accent);color:var(--prune-fonce);
+ padding:8px 13px;border-radius:20px;font-size:14.3px;font-weight:700;cursor:grab;line-height:1.35}
+.jeton.actif{background:var(--prune);color:#fff;border-color:var(--prune-fonce);box-shadow:0 0 0 3px rgba(140,30,112,.18)}
+.jeton.bon{background:#EAF5EE;border-color:var(--ok);color:#1E5334}
+.jeton.faux{background:#FBF2F2;border-color:var(--ko);color:#8C2626}
+.zones{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.zone{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 14px;min-height:120px}
+.zone.survol{border-color:var(--prune);background:#FDF7FB}
+.zone h4{margin:0 0 4px;font-family:Georgia,serif;font-size:15.5px;color:var(--prune-fonce)}
+.zone .desc{font-size:12.7px;color:var(--gris-moyen);margin:0 0 10px;line-height:1.4}
+.zone .depot{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.aide{font-size:13.6px;color:var(--gris-moyen);margin-top:10px;font-style:italic}
+footer.pied{text-align:center;font-size:12.4px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:560px){h1{font-size:22px}.carte{padding:16px 15px}.wrap{padding:0 13px 44px}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Bloc 2 <span>/</span> Journée 4 — Module 1</div><h1>Exercice d'entraînement — module 1</h1><p class="sous">3 activités · les règles de bonne conduite · non noté, rien à déposer · environ 18 min</p>
+</div></header>
+<div class="wrap">
+<div class="consigne"><b>🎯 Exercice d'entraînement.</b> Trois activités : rattacher chaque obligation à son article, trancher huit situations, vérifier six affirmations. La ligne directrice du module : <b>se présenter · s'enquérir · expliquer · écrire</b>. Aucune note n'est conservée et rien n'est à déposer.</div>
+<div class="progression"><i id="jauge"></i></div>
+<div class="compteur" id="compteur">0 / 26 réponses</div>
+<div class="carte"><span class="etiq">Activité 1 — Chaque obligation à son article</span><div class="scenario">Douze obligations, six articles du code monétaire et financier. Le dernier appartient à une autre sous-section que les cinq premiers : c'est le piège du module.</div><div class="reserve" id="reserve"><div class="jeton" draggable="true" data-id="j1">Nom, dénomination sociale et adresse professionnelle</div><div class="jeton" draggable="true" data-id="j2">Numéro d&#x27;immatriculation à l&#x27;ORIAS et catégorie</div><div class="jeton" draggable="true" data-id="j3">Procédure de réclamation et coordonnées de l&#x27;ACPR</div><div class="jeton" draggable="true" data-id="j4">Participation supérieure à 10 % des droits de vote ou du capital</div><div class="jeton" draggable="true" data-id="j5">Existence d&#x27;une exclusivité et nom des établissements</div><div class="jeton" draggable="true" data-id="j6">Connaissances et expérience en matière d&#x27;opérations de banque</div><div class="jeton" draggable="true" data-id="j7">Ressources, charges et prêts en cours du client</div><div class="jeton" draggable="true" data-id="j8">Présentation des caractéristiques essentielles du contrat proposé</div><div class="jeton" draggable="true" data-id="j9">Adaptation du contenu et de la forme des explications au niveau du client</div><div class="jeton" draggable="true" data-id="j10">Établissement des informations recueillies sur support durable</div><div class="jeton" draggable="true" data-id="j11">Mentions obligatoires sur les publicités et correspondances</div><div class="jeton" draggable="true" data-id="j12">Analyse d&#x27;un nombre suffisant de contrats pour fonder une analyse objective du marché</div></div><p class="aide">Faites glisser les étiquettes, ou touchez une étiquette puis la colonne.</p><div class="zones"><div class="zone" data-zone="a20"><h4>R. 519-20</h4><p class="desc">Se présenter</p><div class="depot"></div></div><div class="zone" data-zone="a21"><h4>R. 519-21</h4><p class="desc">S'enquérir</p><div class="depot"></div></div><div class="zone" data-zone="a22"><h4>R. 519-22</h4><p class="desc">Expliquer</p><div class="depot"></div></div><div class="zone" data-zone="a23"><h4>R. 519-23</h4><p class="desc">Écrire</p><div class="depot"></div></div><div class="zone" data-zone="a24"><h4>R. 519-24</h4><p class="desc">Signer ses supports</p><div class="depot"></div></div><div class="zone" data-zone="a28"><h4>R. 519-28</h4><p class="desc">Règles supplémentaires — courtiers et leurs mandataires</p><div class="depot"></div></div></div><div class="fb" id="fbT"></div></div>
+<div class="carte"><span class="etiq">Activité 2 — Huit situations</span><div class="scenario">Pour chacune : quel article s'applique, et quelle est la conséquence exacte ?</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un courtier reçoit un client potentiel qui repartira sans rien signer. Doit-il lui communiquer son numéro ORIAS et sa catégorie ?</p><ul class="opts"><li><label id="cl0_0"><input type="radio" name="ca0" value="0"><span>Oui : le texte vise expressément le client, y compris potentiel</span></label></li><li><label id="cl0_1"><input type="radio" name="ca0" value="1"><span>Non : les obligations naissent à la signature du contrat</span></label></li><li><label id="cl0_2"><input type="radio" name="ca0" value="2"><span>Oui, mais seulement si le client le demande</span></label></li><li><label id="cl0_3"><input type="radio" name="ca0" value="3"><span>Non, sauf pour les opérations supérieures à 3 000 €</span></label></li></ul><div class="fb" id="fca0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un établissement de crédit détient 8 % du capital d&#x27;un cabinet de courtage. Le courtier doit-il l&#x27;indiquer à ses clients ?</p><ul class="opts"><li><label id="cl1_0"><input type="radio" name="ca1" value="0"><span>Oui, toute participation doit être déclarée</span></label></li><li><label id="cl1_1"><input type="radio" name="ca1" value="1"><span>Non : le seuil de déclaration est fixé à plus de 10 %</span></label></li><li><label id="cl1_2"><input type="radio" name="ca1" value="2"><span>Oui, si le client en fait la demande</span></label></li><li><label id="cl1_3"><input type="radio" name="ca1" value="3"><span>Non, la participation ne se déclare que dans l&#x27;autre sens</span></label></li></ul><div class="fb" id="fca1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un IOBSP recueille les ressources, charges et prêts en cours de son client. Quelle est la finalité de ce recueil selon le texte ?</p><ul class="opts"><li><label id="cl2_0"><input type="radio" name="ca2" value="0"><span>Permettre à l&#x27;intermédiaire de vérifier lui-même la solvabilité</span></label></li><li><label id="cl2_1"><input type="radio" name="ca2" value="1"><span>Constituer le dossier de surendettement en cas de difficulté</span></label></li><li><label id="cl2_2"><input type="radio" name="ca2" value="2"><span>Permettre à l&#x27;établissement de crédit ou à la société de financement de vérifier la solvabilité</span></label></li><li><label id="cl2_3"><input type="radio" name="ca2" value="3"><span>Alimenter le fichier des incidents de remboursement</span></label></li></ul><div class="fb" id="fca2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un client ne comprend manifestement pas ce qu&#x27;est un TAEG. L&#x27;intermédiaire lui remet une documentation technique exacte mais dense, sans autre explication.</p><ul class="opts"><li><label id="cl3_0"><input type="radio" name="ca3" value="0"><span>Il a satisfait à son obligation : l&#x27;information exacte a été délivrée</span></label></li><li><label id="cl3_1"><input type="radio" name="ca3" value="1"><span>Il devait refuser l&#x27;opération</span></label></li><li><label id="cl3_2"><input type="radio" name="ca3" value="2"><span>Il devait fournir un service de conseil</span></label></li><li><label id="cl3_3"><input type="radio" name="ca3" value="3"><span>Il ne l&#x27;a pas satisfaite : le contenu et la forme des explications doivent être adaptés au niveau de connaissance du client</span></label></li></ul><div class="fb" id="fca3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Une publicité de courtier porte le logo du cabinet, un slogan et un numéro de téléphone, sans autre mention.</p><ul class="opts"><li><label id="cl4_0"><input type="radio" name="ca4" value="0"><span>Elle est non conforme : nom, adresse professionnelle, numéro ORIAS et catégorie sont obligatoires</span></label></li><li><label id="cl4_1"><input type="radio" name="ca4" value="1"><span>Elle est conforme : les mentions ne concernent que les contrats</span></label></li><li><label id="cl4_2"><input type="radio" name="ca4" value="2"><span>Elle est conforme si le site internet porte ces mentions</span></label></li><li><label id="cl4_3"><input type="radio" name="ca4" value="3"><span>Elle n&#x27;est non conforme que si elle cite un taux</span></label></li></ul><div class="fb" id="fca4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un mandataire exclusif d&#x27;un établissement de crédit doit-il analyser un nombre suffisant de contrats pour fonder une analyse objective du marché ?</p><ul class="opts"><li><label id="cl5_0"><input type="radio" name="ca5" value="0"><span>Oui, c&#x27;est une règle commune à tous les IOBSP</span></label></li><li><label id="cl5_1"><input type="radio" name="ca5" value="1"><span>Non : l&#x27;article R. 519-28 appartient aux règles supplémentaires réservées aux courtiers et à leurs mandataires</span></label></li><li><label id="cl5_2"><input type="radio" name="ca5" value="2"><span>Oui, s&#x27;il exerce depuis plus de deux ans</span></label></li><li><label id="cl5_3"><input type="radio" name="ca5" value="3"><span>Non, aucun IOBSP n&#x27;est tenu d&#x27;analyser le marché</span></label></li></ul><div class="fb" id="fca5"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Le client d&#x27;un IOBSP est une société. Les articles R. 519-21, R. 519-22 et R. 519-23 s&#x27;appliquent-ils au même titre ?</p><ul class="opts"><li><label id="cl6_0"><input type="radio" name="ca6" value="0"><span>Oui, quelle que soit la qualité du client</span></label></li><li><label id="cl6_1"><input type="radio" name="ca6" value="1"><span>Oui, mais uniquement au-delà de 100 000 €</span></label></li><li><label id="cl6_2"><input type="radio" name="ca6" value="2"><span>Non : l&#x27;article R. 519-19 les réserve au client, y compris potentiel, personne physique</span></label></li><li><label id="cl6_3"><input type="radio" name="ca6" value="3"><span>Non, aucune règle de bonne conduite ne s&#x27;applique aux personnes morales</span></label></li></ul><div class="fb" id="fca6"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un intermédiaire a conduit un recueil complet et une analyse sérieuse, mais n&#x27;en a rien écrit. Le client conteste deux ans plus tard.</p><ul class="opts"><li><label id="cl7_0"><input type="radio" name="ca7" value="0"><span>Il est couvert : l&#x27;obligation était de faire, non d&#x27;écrire</span></label></li><li><label id="cl7_1"><input type="radio" name="ca7" value="1"><span>Le client doit prouver que le recueil n&#x27;a pas eu lieu</span></label></li><li><label id="cl7_2"><input type="radio" name="ca7" value="2"><span>Il doit produire des témoignages de ses collaborateurs</span></label></li><li><label id="cl7_3"><input type="radio" name="ca7" value="3"><span>Il ne peut pas démontrer avoir respecté l&#x27;article R. 519-23, qui impose la formalisation sur papier ou support durable</span></label></li></ul><div class="fb" id="fca7"></div></div></div>
+<div class="carte"><span class="etiq">Activité 3 — Vrai ou faux</span><div class="scenario">Six affirmations sur les règles de bonne conduite.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Les règles de bonne conduite ne s&#x27;appliquent qu&#x27;aux courtiers.</p><ul class="opts"><li><label id="vl0_1"><input type="radio" name="vf0" value="1"><span>Vrai</span></label></li><li><label id="vl0_0"><input type="radio" name="vf0" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;article L. 519-4-1 exige un comportement honnête, équitable, transparent et professionnel.</p><ul class="opts"><li><label id="vl1_1"><input type="radio" name="vf1" value="1"><span>Vrai</span></label></li><li><label id="vl1_0"><input type="radio" name="vf1" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;IOBSP doit vérifier la solvabilité de son client avant de transmettre le dossier.</p><ul class="opts"><li><label id="vl2_1"><input type="radio" name="vf2" value="1"><span>Vrai</span></label></li><li><label id="vl2_0"><input type="radio" name="vf2" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Les obligations d&#x27;information de l&#x27;IOBSP naissent au moment de la signature du contrat.</p><ul class="opts"><li><label id="vl3_1"><input type="radio" name="vf3" value="1"><span>Vrai</span></label></li><li><label id="vl3_0"><input type="radio" name="vf3" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Une correspondance adressée à un client doit mentionner le numéro d&#x27;immatriculation à l&#x27;ORIAS.</p><ul class="opts"><li><label id="vl4_1"><input type="radio" name="vf4" value="1"><span>Vrai</span></label></li><li><label id="vl4_0"><input type="radio" name="vf4" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Tout IOBSP est tenu d&#x27;analyser un nombre suffisant de contrats pour fonder une analyse objective du marché.</p><ul class="opts"><li><label id="vl5_1"><input type="radio" name="vf5" value="1"><span>Vrai</span></label></li><li><label id="vl5_0"><input type="radio" name="vf5" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv5"></div></div></div>
+ <div class="bilan" id="bilan">
+  <div class="tete" id="bilan-tete"><div class="pct" id="bilan-pct">0 %</div><div class="lib" id="bilan-lib"></div></div>
+  <div class="corps" id="bilan-corps"></div>
+ </div>
+ <div class="barre-actions">
+  <button class="principal" id="btn-valider">Vérifier mes réponses</button>
+  <button class="secondaire" id="btn-refaire">Refaire l'exercice</button>
+ </div>
+</div>
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+(function(){
+  function libre(e){ var t=e.target; return t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT'); }
+  ['copy','cut','contextmenu'].forEach(function(ev){
+    document.addEventListener(ev,function(e){ if(!libre(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(libre(e)) return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey) && ['c','x','a','s','p','u'].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+function palier(p){
+  if(p>=90) return {lib:'Excellent', c:'#2F7A4F'};
+  if(p>=70) return {lib:'Validé', c:'#3F7A5E'};
+  if(p>=50) return {lib:'À consolider', c:'#B5852A'};
+  return {lib:'À retravailler', c:'#B23B3B'};
+}
+function afficherBilan(bon,total,texte){
+  var p = total? Math.round(bon*100/total):0, pa=palier(p);
+  document.getElementById('bilan-tete').style.background=pa.c;
+  document.getElementById('bilan-pct').textContent=p+' %';
+  document.getElementById('bilan-lib').textContent=pa.lib+' — '+bon+' / '+total;
+  document.getElementById('bilan-corps').innerHTML=texte;
+  var b=document.getElementById('bilan'); b.classList.add('on');
+  b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+var JZ={"j1": "a20", "j2": "a20", "j3": "a20", "j4": "a20", "j5": "a20", "j6": "a21", "j7": "a21", "j8": "a22", "j9": "a22", "j10": "a23", "j11": "a24", "j12": "a28"}, JL={"j1": "Nom, dénomination sociale et adresse professionnelle", "j2": "Numéro d'immatriculation à l'ORIAS et catégorie", "j3": "Procédure de réclamation et coordonnées de l'ACPR", "j4": "Participation supérieure à 10 % des droits de vote ou du capital", "j5": "Existence d'une exclusivité et nom des établissements", "j6": "Connaissances et expérience en matière d'opérations de banque", "j7": "Ressources, charges et prêts en cours du client", "j8": "Présentation des caractéristiques essentielles du contrat proposé", "j9": "Adaptation du contenu et de la forme des explications au niveau du client", "j10": "Établissement des informations recueillies sur support durable", "j11": "Mentions obligatoires sur les publicités et correspondances", "j12": "Analyse d'un nombre suffisant de contrats pour fonder une analyse objective du marché"}, JE={"j1": "Article R. 519-20 : premier bloc des informations à communiquer au client.", "j2": "Même article. Le registre est public : le client peut vérifier en ligne à qui il a affaire.", "j3": "Le client doit savoir à qui s'adresser si les choses tournent mal — y compris au-dessus de l'intermédiaire.", "j4": "Courtier et mandataire non exclusif déclarent la participation de plus de 10 % qu'un établissement détient dans leur capital ; celle qu'un mandataire détient lui-même dans un établissement se communique à la demande du client.", "j5": "Cinquième bloc de l'article R. 519-20 : la réponse à la question « pour qui travaillez-vous ? ».", "j6": "Article R. 519-21, premier volet du recueil : il sert à l'intermédiaire pour proposer une opération adaptée.", "j7": "Second volet du recueil, dont la finalité est de permettre à l'établissement de vérifier la solvabilité.", "j8": "Article R. 519-22 : c'est une obligation d'information et de mise en garde, non un service de conseil.", "j9": "Même article. C'est pourquoi le recueil de R. 519-21 précède l'explication.", "j10": "Article R. 519-23 : la formalisation. Ce qui n'est pas écrit ne se prouve pas.", "j11": "Article R. 519-24 : nom, adresse, numéro ORIAS et catégorie sur tout support.", "j12": "Article R. 519-28. Il appartient à la sous-section 2, intitulée « Règles supplémentaires applicables aux courtiers en opérations de banque et en services de paiement et à leurs mandataires » : cette obligation ne pèse pas sur tous les IOBSP."}, ZL={"a20": "R. 519-20", "a21": "R. 519-21", "a22": "R. 519-22", "a23": "R. 519-23", "a24": "R. 519-24", "a28": "R. 519-28"}, CS=[{"c": 0, "e": "L'article L. 519-4-1 impose de tenir compte des droits et intérêts des clients « y compris des clients potentiels », et l'article R. 519-20 reprend la même formule. Les obligations commencent au premier contact.", "opts": ["Oui : le texte vise expressément le client, y compris potentiel", "Non : les obligations naissent à la signature du contrat", "Oui, mais seulement si le client le demande", "Non, sauf pour les opérations supérieures à 3 000 €"]}, {"c": 1, "e": "Le seuil de l'article R. 519-20 est de plus de 10 % des droits de vote ou du capital. À 8 %, la déclaration n'est pas due. Pour un courtier, c'est précisément la participation détenue par un établissement dans son capital qui se déclare d'office, au-delà de 10 %.", "opts": ["Oui, toute participation doit être déclarée", "Non : le seuil de déclaration est fixé à plus de 10 %", "Oui, si le client en fait la demande", "Non, la participation ne se déclare que dans l'autre sens"]}, {"c": 2, "e": "L'article R. 519-21 est explicite : ces informations doivent « permettre à l'établissement de crédit ou à la société de financement de vérifier sa solvabilité ». L'intermédiaire collecte, le prêteur vérifie.", "opts": ["Permettre à l'intermédiaire de vérifier lui-même la solvabilité", "Constituer le dossier de surendettement en cas de difficulté", "Permettre à l'établissement de crédit ou à la société de financement de vérifier la solvabilité", "Alimenter le fichier des incidents de remboursement"]}, {"c": 3, "e": "L'article R. 519-22 impose d'adapter le contenu ET la forme des explications au niveau de connaissance et d'expérience du client. Une explication techniquement exacte mais incompréhensible pour ce client-là n'est pas conforme.", "opts": ["Il a satisfait à son obligation : l'information exacte a été délivrée", "Il devait refuser l'opération", "Il devait fournir un service de conseil", "Il ne l'a pas satisfaite : le contenu et la forme des explications doivent être adaptés au niveau de connaissance du client"]}, {"c": 0, "e": "L'article R. 519-24 vise toute publicité, tout document à usage professionnel et toute correspondance. C'est le manquement le plus facile à constater : il suffit de regarder le support.", "opts": ["Elle est non conforme : nom, adresse professionnelle, numéro ORIAS et catégorie sont obligatoires", "Elle est conforme : les mentions ne concernent que les contrats", "Elle est conforme si le site internet porte ces mentions", "Elle n'est non conforme que si elle cite un taux"]}, {"c": 1, "e": "C'est le piège du module, et il tient au débiteur de l'obligation. Les articles R. 519-27 à R. 519-33 forment la sous-section 2, intitulée « Règles supplémentaires applicables aux courtiers en opérations de banque et en services de paiement et à leurs mandataires ». Un mandataire exclusif explique et met en garde au titre de l'article R. 519-22, mais il n'analyse pas le marché — et pour cause, il ne distribue que les produits de son mandant.", "opts": ["Oui, c'est une règle commune à tous les IOBSP", "Non : l'article R. 519-28 appartient aux règles supplémentaires réservées aux courtiers et à leurs mandataires", "Oui, s'il exerce depuis plus de deux ans", "Non, aucun IOBSP n'est tenu d'analyser le marché"]}, {"c": 2, "e": "L'article R. 519-19 opère cette distinction. Attention à la dernière proposition : les règles de bonne conduite s'appliquent bien à toutes les catégories d'IOBSP et à tous les clients ; ce sont ces trois articles précis qui visent la personne physique.", "opts": ["Oui, quelle que soit la qualité du client", "Oui, mais uniquement au-delà de 100 000 €", "Non : l'article R. 519-19 les réserve au client, y compris potentiel, personne physique", "Non, aucune règle de bonne conduite ne s'applique aux personnes morales"]}, {"c": 3, "e": "L'article R. 519-23 impose que les informations recueillies, l'analyse et le cas échéant la recommandation motivée soient établies sur papier ou tout autre support durable. Sans écrit, l'absence de preuve produit le même effet que l'absence de diligence.", "opts": ["Il est couvert : l'obligation était de faire, non d'écrire", "Le client doit prouver que le recueil n'a pas eu lieu", "Il doit produire des témoignages de ses collaborateurs", "Il ne peut pas démontrer avoir respecté l'article R. 519-23, qui impose la formalisation sur papier ou support durable"]}], VF=[{"r": false, "e": "Faux. Elles s'appliquent à toutes les catégories d'IOBSP — courtier, mandataire exclusif, mandataire non exclusif, mandataire d'intermédiaire. Leur contenu varie, pas leur applicabilité.", "ref": "art. R. 519-19 C. mon. fin."}, {"r": true, "e": "Exact. Ce sont les quatre qualificatifs du texte, et ils tombent régulièrement tels quels à l'examen.", "ref": "art. L. 519-4-1 C. mon. fin."}, {"r": false, "e": "Faux. Il recueille des informations permettant à l'établissement de vérifier la solvabilité. La vérification incombe au prêteur, au titre de l'article L. 312-16 du code de la consommation.", "ref": "art. R. 519-21 C. mon. fin. et L. 312-16 C. consom."}, {"r": false, "e": "Faux. Le texte vise le client « y compris le client potentiel » : les obligations commencent au premier contact, avec quelqu'un qui ne deviendra peut-être jamais client.", "ref": "art. L. 519-4-1 et R. 519-20 C. mon. fin."}, {"r": true, "e": "Exact. L'article R. 519-24 vise toute publicité, tout document à usage professionnel et toute correspondance : nom ou dénomination sociale, adresse professionnelle, numéro ORIAS et catégorie.", "ref": "art. R. 519-24 C. mon. fin."}, {"r": false, "e": "Faux. Tout IOBSP explique et met en garde au titre de l'article R. 519-22. L'analyse objective du marché relève de l'article R. 519-28, qui appartient aux règles supplémentaires applicables aux courtiers et à leurs mandataires : elle ne pèse pas sur les mandataires d'établissements.", "ref": "art. R. 519-22 et R. 519-28 C. mon. fin."}];
+var NJ=Object.keys(JZ).length, valide=false, actif=null;
+var TOTAL = NJ + CS.length + VF.length;
+function placesJ(){ return document.querySelectorAll('.zone .depot .jeton').length; }
+function progresse(){
+  var n = placesJ();
+  for(var i=0;i<CS.length;i++){ if(document.querySelector('input[name="ca'+i+'"]:checked')) n++; }
+  for(var m=0;m<VF.length;m++){ if(document.querySelector('input[name="vf'+m+'"]:checked')) n++; }
+  document.getElementById('jauge').style.width = Math.round(n*100/TOTAL)+'%';
+  document.getElementById('compteur').textContent = n+' / '+TOTAL+' réponses';
+  document.getElementById('btn-valider').disabled = (n<TOTAL) || (placesJ()!==NJ) || valide;
+}
+document.querySelectorAll('input[type=radio]').forEach(function(x){ x.addEventListener('change', progresse); });
+function deselect(){ if(actif){ actif.classList.remove('actif'); actif=null; } }
+function deposer(j,c){ if(valide) return; c.appendChild(j); deselect(); progresse(); }
+var res=document.getElementById('reserve');
+document.querySelectorAll('.jeton').forEach(function(j){
+  j.addEventListener('click', function(e){
+    if(valide) return; e.stopPropagation();
+    if(actif && actif!==j){
+      var c=j.parentElement;
+      if(c.classList.contains('depot')||c.classList.contains('reserve')){ deposer(actif,c); return; }
+    }
+    if(j.parentElement.classList.contains('depot')){ deposer(j,res); return; }
+    if(actif===j){ deselect(); return; }
+    deselect(); actif=j; j.classList.add('actif');
+  });
+  j.addEventListener('dragstart', function(e){
+    if(valide){ e.preventDefault(); return; }
+    actif=j; e.dataTransfer.setData('text/plain', j.dataset.id);
+  });
+});
+document.querySelectorAll('.zone').forEach(function(z){
+  var dep=z.querySelector('.depot');
+  z.addEventListener('dragover', function(e){ if(!valide){ e.preventDefault(); z.classList.add('survol'); } });
+  z.addEventListener('dragleave', function(){ z.classList.remove('survol'); });
+  z.addEventListener('drop', function(e){ e.preventDefault(); z.classList.remove('survol'); if(actif) deposer(actif,dep); });
+  z.addEventListener('click', function(){ if(actif) deposer(actif,dep); });
+});
+res.addEventListener('dragover', function(e){ if(!valide) e.preventDefault(); });
+res.addEventListener('drop', function(e){ e.preventDefault(); if(actif) deposer(actif,res); });
+res.addEventListener('click', function(){ if(actif) deposer(actif,res); });
+document.body.addEventListener('click', deselect);
+
+document.getElementById('btn-valider').addEventListener('click', function(e){
+  e.stopPropagation();
+  if(valide) return; valide=true; deselect();
+  var bon=0, bonJ=0, li='';
+  Object.keys(JZ).forEach(function(id){
+    var j=document.querySelector('.jeton[data-id="'+id+'"]');
+    var z=j.closest('.zone'), juste = z && z.dataset.zone===JZ[id];
+    j.classList.add(juste?'bon':'faux'); j.setAttribute('draggable','false');
+    if(juste) bonJ++; else li += '<li><b>'+JL[id]+'</b> → '+ZL[JZ[id]]+'. '+JE[id]+'</li>';
+  });
+  bon += bonJ;
+  var ft=document.getElementById('fbT');
+  ft.innerHTML='<span class="verdict">'+(bonJ===NJ?'✓ Chaque obligation est au bon article':'✗ '+bonJ+' / '+NJ+' bien rattachées')+'</span>'
+    + (li ? '<b>À corriger :</b><ul style="margin:8px 0 0;padding-left:20px">'+li+'</ul>'
+          : 'Les six articles sont distingués sans hésitation — y compris le service de conseil.');
+  ft.className='fb on '+(bonJ===NJ?'j':'n');
+  for(var i=0;i<CS.length;i++){
+    var ch=document.querySelector('input[name="ca'+i+'"]:checked');
+    var idx=ch?parseInt(ch.value,10):-1, juste3=(idx===CS[i].c);
+    if(juste3) bon++;
+    document.getElementById('cl'+i+'_'+CS[i].c).classList.add('bonne');
+    if(!juste3 && idx>=0) document.getElementById('cl'+i+'_'+idx).classList.add('mauvaise');
+    document.querySelectorAll('input[name="ca'+i+'"]').forEach(function(r){ r.disabled=true; });
+    var f3=document.getElementById('fca'+i);
+    var h3='<span class="verdict">'+(juste3?'✓ Exact':'✗ Inexact')+'</span>';
+    if(!juste3) h3 += '<div style="margin-bottom:6px"><b>Réponse attendue :</b> '+CS[i].opts[CS[i].c]+'</div>';
+    f3.innerHTML = h3 + CS[i].e;
+    f3.className='fb on '+(juste3?'j':'n');
+  }
+  for(var m=0;m<VF.length;m++){
+    var ch2=document.querySelector('input[name="vf'+m+'"]:checked');
+    var rep=ch2?(ch2.value==='1'):null, juste4=(rep===VF[m].r);
+    if(juste4) bon++;
+    document.getElementById('vl'+m+'_'+(VF[m].r?1:0)).classList.add('bonne');
+    if(!juste4 && ch2) document.getElementById('vl'+m+'_'+ch2.value).classList.add('mauvaise');
+    document.querySelectorAll('input[name="vf'+m+'"]').forEach(function(r){ r.disabled=true; });
+    var f4=document.getElementById('fv'+m);
+    f4.innerHTML='<span class="verdict">'+(juste4?'✓ Exact':'✗ Inexact')+'</span>'+VF[m].e
+               +'<span class="ref">'+VF[m].ref+'</span>';
+    f4.className='fb on '+(juste4?'j':'n');
+  }
+  document.getElementById('btn-valider').disabled=true;
+  document.getElementById('btn-valider').textContent='Atelier validé';
+  afficherBilan(bon, TOTAL,
+    'Cet exercice n\'est pas noté et ne laisse aucune trace : refaites-le autant de fois que nécessaire. '
+    + 'Les quatre verbes de secours : <b>se présenter · s\'enquérir · expliquer · écrire</b>. Et la distinction '
+    + 'à ne jamais perdre : <b>R. 519-22 vaut pour tous · R. 519-28 ne vise que les courtiers et leurs '
+    + 'mandataires</b>. Quand les trois '
+    + 'activités passent sans hésitation, enchaînez sur le <b>QCM du module 1</b>.');
+});
+progresse();
+
+document.getElementById('btn-refaire').addEventListener('click',function(){ location.reload(); });
+</script></body></html>
